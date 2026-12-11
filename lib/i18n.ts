@@ -21,7 +21,7 @@ const en = {
   "disclaimer.sw":
     "⚠️ Muhimu: HAKI AI hutoa taarifa za kisheria kwa ujumla tu. Haitoi ushauri wa kisheria wala kuunda uhusiano wa wakili na mteja. Kwa masuala mazito, tafadhali wasiliana na Advocate wa Mahakama Kuu ya Kenya aliyeidhinishwa.",
   "scope.limitation":
-    "⚠️ SCOPE LIMITATION: HAKI AI provides general information on six specific legal rights areas only: Tenant Rights, Employment, Consumer Protection, Debt Recovery, Business Agreements, and Complaint Letters. It does not cover criminal law, family disputes, immigration, land ownership, constitutional petitions, or any other legal matter. This is not legal advice. For issues outside these areas, please consult a qualified advocate or use our Legal Aid Directory.",
+    "⚠️ SCOPE LIMITATION: HAKI AI provides general information on Kenyan law in these areas: tenant rights, employment, consumer protection, debt recovery, business agreements and complaint letters, family and marriage, children, inheritance and succession, land, criminal procedure and rights, traffic, work injury and occupational safety, data protection and cybercrime, administrative justice, disability rights, health insurance, small claims, legal aid, and labour relations. It does not cover immigration, representation in court, or any other legal matter. This is not legal advice. For issues outside these areas, please consult a qualified advocate or use our Legal Aid Directory.",
   "hero.title": "Access to Justice, Simplified.",
   "hero.subtitle":
     "Your cloud-powered legal information assistant for Kenya. Get plain-language explanations and generate basic legal documents in minutes.",
@@ -102,7 +102,7 @@ const sw: Record<TranslationKey, string> = {
   "disclaimer.sw":
     "⚠️ Important: HAKI AI provides general legal information only. It does not provide legal advice or create a lawyer-client relationship. For serious matters, please consult a licensed Advocate of the High Court of Kenya.",
   "scope.limitation":
-    "⚠️ SCOPE LIMITATION: HAKI AI provides general information on six specific legal rights areas only: Tenant Rights, Employment, Consumer Protection, Debt Recovery, Business Agreements, and Complaint Letters. It does not cover criminal law, family disputes, immigration, land ownership, constitutional petitions, or any other legal matter. This is not legal advice. For issues outside these areas, please consult a qualified advocate or use our Legal Aid Directory.",
+    "⚠️ UKOMO WA WIGO: HAKI AI hutoa taarifa za jumla kuhusu sheria za Kenya katika maeneo haya: haki za wapangaji, ajira, ulinzi wa mtumiaji, ukusanyaji wa madai, mikataba ya biashara na barua za malalamiko, familia na ndoa, watoto, mirathi, ardhi, mchakato na haki za jinai, usafiri wa barabara, jeraha la kazini na usalama mahali pa kazi, ulinzi wa data na uhalifu wa mtandao, haki za kiutawala, haki za watu wenye ulemavu, bima ya afya, madai madogo, msaada wa kisheria, na mahusiano ya kazi. Haifuniki uhamiaji, uwakilishi mahakamani, au suala lingine lolote la kisheria. Hii si ushauri wa kisheria. Kwa masuala yasiyofunikwa, tafadhali wasiliana na advocate aliyehitimu au tumia Orodha yetu ya Msaada wa Kisheria.",
   "hero.title": "Upatikanaji wa Haki, Kwa Urahisi.",
   "hero.subtitle":
     "Msaada wako wa taarifa za kisheria uliojengwa wingu kwa Kenya. Paelezo kwa lugha rahisi na utengeneze hati za kisheria za msingi ndani ya dakika chache.",

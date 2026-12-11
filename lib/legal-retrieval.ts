@@ -157,6 +157,149 @@ export function identifyLegalIssues(
         /\btribunal\b/,
       ],
     },
+    {
+      issue: "family and marriage",
+      patterns: [
+        /\bmarriage\b/,
+        /\bmarried\b/,
+        /\bspouse\b/,
+        /\bhusband\b/,
+        /\bwife\b/,
+        /\bdivorce\b/,
+        /\bmatrimonial\b/,
+      ],
+    },
+    {
+      issue: "children",
+      patterns: [
+        /\bchild\b/,
+        /\bchildren\b/,
+        /\bcustody\b/,
+        /\bmaintenance\b/,
+        /\bguardian/,
+        /\badopt/,
+        /\bparental\b/,
+      ],
+    },
+    {
+      issue: "inheritance and succession",
+      patterns: [
+        /\binherit/,
+        /\bsuccession\b/,
+        /\bwill\b/,
+        /\bexecutor\b/,
+        /\bdependant/,
+        /\bprobate\b/,
+        /\bintestate\b/,
+      ],
+    },
+    {
+      issue: "land",
+      patterns: [
+        /\bland\b/,
+        /\bplot\b/,
+        /\btitle deed\b/,
+        /\bregistry\b/,
+        /\bconveyance\b/,
+        /\bcaveat\b/,
+      ],
+    },
+    {
+      issue: "criminal procedure and rights",
+      patterns: [
+        /\barrest/,
+        /\bbail\b/,
+        /\bcharge sheet\b/,
+        /\bpolice\b/,
+        /\baccused\b/,
+        /\bprosecut/,
+        /\bremand\b/,
+      ],
+    },
+    {
+      issue: "business organisations",
+      patterns: [
+        /\bcompany\b/,
+        /\bcompanies\b/,
+        /\bpartnership\b/,
+        /\bshareholder\b/,
+        /\bdirector\b/,
+        /\bincorporat/,
+      ],
+    },
+    {
+      issue: "data protection and cybercrime",
+      patterns: [
+        /\bpersonal data\b/,
+        /\bprivacy\b/,
+        /\bcyber/,
+        /\bhack/,
+        /\bonline fraud\b/,
+        /\bdata breach\b/,
+      ],
+    },
+    {
+      issue: "road traffic",
+      patterns: [
+        /\btraffic\b/,
+        /\bvehicle\b/,
+        /\bdriver\b/,
+        /\baccident\b/,
+        /\binsurance\b/,
+        /\bpsv\b/,
+        /\bmatatu\b/,
+      ],
+    },
+    {
+      issue: "workplace injury and safety",
+      patterns: [
+        /\binjury\b/,
+        /\binjured\b/,
+        /\bworkplace\b/,
+        /\bsafety\b/,
+        /\boccupational\b/,
+      ],
+    },
+    {
+      issue: "administrative action",
+      patterns: [
+        /\badministrative\b/,
+        /\bpublic office\b/,
+        /\bmaladministration\b/,
+        /\bjudicial review\b/,
+        /\bministry\b/,
+        /\bcounty government\b/,
+      ],
+    },
+    {
+      issue: "disability rights",
+      patterns: [
+        /\bdisabilit/,
+        /\bdisabled\b/,
+        /\bwheelchair\b/,
+        /\baccessibility\b/,
+        /\bimpairment\b/,
+      ],
+    },
+    {
+      issue: "health insurance",
+      patterns: [
+        /\bhealth insurance\b/,
+        /\bnational hospital insurance\b/,
+        /\bnhif\b/,
+        /\bsocial health\b/,
+      ],
+    },
+    {
+      issue: "courts and legal aid",
+      patterns: [
+        /\badvocate\b/,
+        /\blawyer\b/,
+        /\blegal aid\b/,
+        /\bsmall claims\b/,
+        /\bhigh court\b/,
+      ],
+    },
   ]
   return issueSignals
     .filter(({ patterns }) =>
