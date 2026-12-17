@@ -50,7 +50,7 @@ export interface GroundedDocument {
 // Matches specific legal authorities: "Section 28", "Article 41",
 // "Rule 5", "Cap. 501", "Employment Act, 2007", "[2021] eKLR",
 // "Republic v ...", "A v B" case names.
-const CITATION_PATTERNS: RegExp[] = [
+export const CITATION_PATTERNS: RegExp[] = [
   /\b(Section|Sections|Article|Articles|Rule|Rules|Regulation|Regulations|Schedule|Part)\s+[IVXLCDM0-9][\w().-]*/gi,
   /\bCap\.\s*[0-9]+[A-Z]*/gi,
   /\b[A-Z][\w\s&'’.-]{2,60}?\bAct,?\s*(?:No\.\s*\d+\s+of\s*)?(?:19|20)\d{2}\b/g,
@@ -60,7 +60,7 @@ const CITATION_PATTERNS: RegExp[] = [
 ]
 
 // Double-quoted spans that purport to state law ("... provides that ...").
-const QUOTATION_PATTERN =
+export const QUOTATION_PATTERN =
   /"[^"]*\b(section|article|cap\.|act of parliament|provides that|required by law|the law requires)\b[^"]*"/gi
 
 /** Fields the user left blank — flagged, never guessed. */

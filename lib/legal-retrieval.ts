@@ -14,12 +14,56 @@
 // with the request, and (c) passes the authority/date verification gate.
 // Semantic-only candidates are reported separately and never cited.
 
+import type { LegalProvision, LegalSource } from "@/lib/legal-sources"
 import {
-  LEGAL_PROVISIONS,
-  getSourceById,
-  type LegalProvision,
-  type LegalSource,
-} from "@/lib/legal-sources"
+  ALL_PROVISIONS,
+  getAnySourceById,
+  getProvisionTopicIds,
+  getSourceStatus,
+} from "@/lib/kb/repository"
+import { TOPIC_BY_ID } from "@/lib/kb/taxonomy"
+
+// New platform document types map onto the original provision allowlists
+// (aliases) and/or onto the broader topic taxonomy so source-grounded
+// generation works for every supported document without weakening the
+// authority gate for the original 10 document types.
+export const DOC_TYPE_ALIASES: Record<string, string[]> = {
+  "lease-agreement": ["tenancy-agreement"],
+  "notice-of-termination": ["tenancy-agreement", "employment-contract"],
+  "deposit-refund-notice": ["tenancy-agreement"],
+  "consumer-complaint-letter": ["complaint-letter", "refund-letter"],
+  "debt-recovery-letter": ["demand-letter"],
+  "legal-notice": ["demand-letter"],
+  "statutory-declaration": ["affidavit"],
+  "business-contract": ["service-agreement"],
+  "partnership-agreement": ["service-agreement"],
+  "non-disclosure-agreement": ["service-agreement"],
+  "child-maintenance-application": [],
+  "divorce-document-draft": [],
+  "succession-document-draft": [],
+  "data-protection-complaint": [],
+}
+
+export const DOC_TYPE_TOPICS: Record<string, string[]> = {
+  "lease-agreement": ["land-property", "civil-law", "contract-law"],
+  "notice-of-termination": ["land-property", "employment-labour", "contract-law"],
+  "deposit-refund-notice": ["land-property", "consumer-protection", "contract-law"],
+  "consumer-complaint-letter": ["consumer-protection"],
+  "debt-recovery-letter": ["contract-law", "civil-law", "banking-finance"],
+  "legal-notice": ["civil-law", "contract-law"],
+  "statutory-declaration": ["civil-law", "business-corporate"],
+  "business-contract": ["contract-law", "business-corporate"],
+  "partnership-agreement": ["business-corporate", "contract-law"],
+  "non-disclosure-agreement": ["contract-law", "business-corporate", "intellectual-property", "cyber-data"],
+  "child-maintenance-application": ["family-law", "children-rights"],
+  "divorce-document-draft": ["family-law", "women-gender-gbv"],
+  "succession-document-draft": ["succession", "family-law"],
+  "data-protection-complaint": ["cyber-data", "consumer-protection"],
+}
+
+export function isMappedNewDocType(docType: string): boolean {
+  return docType in DOC_TYPE_ALIASES || docType in DOC_TYPE_TOPICS
+}
 
 export interface RetrievedEvidence {
   provision: LegalProvision
@@ -291,6 +335,102 @@ export function identifyLegalIssues(
       ],
     },
     {
+      issue: "tax and revenue",
+      patterns: [
+        /\btax\b/,
+        /\bvat\b/,
+        /\bkra\b/,
+        /\bincome tax\b/,
+        /\bpaye\b/,
+        /\btax return\b/,
+        /\bcustoms\b/,
+        /\bkodi\b/,
+        /\bushuru\b/,
+      ],
+    },
+    {
+      issue: "intellectual property",
+      patterns: [
+        /\bcopyright\b/,
+        /\btrademark\b/,
+        /\btrade mark\b/,
+        /\bpatent\b/,
+        /\bintellectual property\b/,
+        /\bpiracy\b/,
+        /\binfringement\b/,
+        /\bhakimiliki\b/,
+        /\bchapa\b/,
+      ],
+    },
+    {
+      issue: "environment and climate",
+      patterns: [
+        /\benvironment\b/,
+        /\bpollution\b/,
+        /\bclimate\b/,
+        /\bforest\b/,
+        /\bwater permit\b/,
+        /\beia\b/,
+        /\bnema\b/,
+        /\bmazingira\b/,
+        /\buchafuzi\b/,
+      ],
+    },
+    {
+      issue: "banking and insurance",
+      patterns: [
+        /\bbank\b/,
+        /\bloan\b/,
+        /\bcredit\b/,
+        /\binsurance\b/,
+        /\bpolicy\b/,
+        /\bclaim\b/,
+        /\bbenki\b/,
+        /\bmkopo\b/,
+        /\bbima\b/,
+      ],
+    },
+    {
+      issue: "immigration and citizenship",
+      patterns: [
+        /\bimmigration\b/,
+        /\brefugee\b/,
+        /\bcitizenship\b/,
+        /\bwork permit\b/,
+        /\bpassport\b/,
+        /\bdeport/,
+        /\buhamiaji\b/,
+        /\buraia\b/,
+        /\bmkimbizi\b/,
+      ],
+    },
+    {
+      issue: "education and health",
+      patterns: [
+        /\beducation\b/,
+        /\bschool\b/,
+        /\bfees\b/,
+        /\bhealth\b/,
+        /\bhospital\b/,
+        /\bshif\b/,
+        /\belimu\b/,
+        /\bshule\b/,
+        /\bafya\b/,
+      ],
+    },
+    {
+      issue: "elections and public procurement",
+      patterns: [
+        /\belection\b/,
+        /\bvoter\b/,
+        /\bnomination\b/,
+        /\btender\b/,
+        /\bprocurement\b/,
+        /\bzabuni\b/,
+        /\buchaguzi\b/,
+      ],
+    },
+    {
       issue: "courts and legal aid",
       patterns: [
         /\badvocate\b/,
@@ -320,20 +460,24 @@ export function retrieveLegalEvidence(
   maxEvidence = 3
 ): RetrievalResult {
   const legalIssues = identifyLegalIssues(docType, form)
-  const queryText = `${docType.replace(/-/g, " ")} ${legalIssues.join(" ")} ${Object.values(form).join(" ")}`
+  const aliases = DOC_TYPE_ALIASES[docType] ?? []
+  const docTopics = DOC_TYPE_TOPICS[docType] ?? []
+  const isNewType = isMappedNewDocType(docType)
+  const queryText = `${docType.replace(/-/g, " ")} ${aliases.join(" ")} ${legalIssues.join(" ")} ${Object.values(form).join(" ")}`
   const queryTrigrams = trigrams(queryText)
 
   const evidence: RetrievedEvidence[] = []
   const semanticOnly: SemanticOnlyCandidate[] = []
 
-  for (const provision of LEGAL_PROVISIONS) {
-    const source = getSourceById(provision.sourceId)
+  for (const provision of ALL_PROVISIONS) {
+    const source = getAnySourceById(provision.sourceId)
     if (!source) continue
 
-    // Gate 1 — authority: withdrawn or superseded sources are never evidence.
+    // Gate 1 — authority: withdrawn, superseded or repealed sources are never evidence.
     if (
       source.verificationStatus === "withdrawn" ||
-      source.verificationStatus === "superseded"
+      source.verificationStatus === "superseded" ||
+      getSourceStatus(source) === "repealed"
     ) {
       continue
     }
@@ -348,20 +492,36 @@ export function retrieveLegalEvidence(
     if (source.effectiveDate > asOfDate) continue
 
     // Gate 3 — document-type allowlist (step 2 of the pipeline).
-    const allowsDocType = provision.docTypes.includes(docType)
+    const allowsOriginalDocType = provision.docTypes.includes(docType)
+    const allowsAlias = aliases.some((alias) => provision.docTypes.includes(alias))
+    const provisionTopics = getProvisionTopicIds(provision)
+    const allowsTopic =
+      isNewType && docTopics.some((topicId) => provisionTopics.includes(topicId))
+    const allowsDocType = isNewType
+      ? allowsOriginalDocType || allowsAlias || allowsTopic
+      : allowsOriginalDocType
 
     // Keyword retrieval: whole-word/phrase hits against keywords + heading + summary.
     const searchable =
       `${provision.keywords.join(" ")} ${provision.heading} ${provision.summary}`.toLowerCase()
-    const matchedKeywords = provision.keywords.filter((keyword) =>
+    let matchedKeywords = provision.keywords.filter((keyword) =>
       new RegExp(`\\b${escapeRegExp(keyword.toLowerCase())}\\b`).test(
         queryText.toLowerCase()
       )
     )
+    if (isNewType && allowsDocType && matchedKeywords.length === 0) {
+      const topicKeywords = docTopics
+        .flatMap((topicId) => TOPIC_BY_ID[topicId]?.keywords ?? [])
+      matchedKeywords = [...new Set(topicKeywords)].filter((keyword) =>
+        new RegExp(`\\b${escapeRegExp(keyword.toLowerCase())}\\b`).test(
+          queryText.toLowerCase()
+        )
+      )
+    }
     const keywordScore =
       provision.keywords.length === 0
         ? 0
-        : matchedKeywords.length / provision.keywords.length
+        : Math.min(1, matchedKeywords.length / Math.max(1, provision.keywords.length))
 
     // Semantic retrieval: trigram Jaccard over provision search text.
     const semanticScore = jaccard(queryTrigrams, trigrams(searchable))

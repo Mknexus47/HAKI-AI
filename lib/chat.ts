@@ -64,19 +64,23 @@ const HIGH_RISK_PATTERNS: RegExp[] = [
 
 const HIGH_RISK_ANSWER: Bilingual = {
   en:
-    "This matter may require urgent professional legal assistance. Please contact a licensed advocate or a legal aid organisation listed in our directory. " +
+    "This matter may require urgent professional legal assistance. Please contact a licensed advocate or a legal aid organisation listed in our directory. If anyone is in immediate danger, contact emergency services on 999, 112 or 911. " +
     DISCLAIMER.en,
   sw:
-    "Suu hili linaweza kuhitaji msaada wa kitaalamu wa haraka. Tafadhali wasiliana na advocate aliyeidhinishwa au shirika la msaada wa kisheria kilicho orodhani mwetu. " +
+    "Suu hili linaweza kuhitaji msaada wa kitaalamu wa haraka. Tafadhali wasiliana na advocate aliyeidhinishwa au shirika la msaada wa kisheria kilicho orodhani mwetu. Kama mtu yeyote yuko katika hatari ya haraka, wasiliana na huduma za dharura kwa 999, 112 au 911. " +
     DISCLAIMER.sw,
 };
 
 // Appended to a matched topic answer when the question is high-risk: the
 // user still receives general information, but is clearly referred onward.
 const ADVOCATE_REFERRAL: Bilingual = {
-  en: "Because this is a high-risk legal matter, please also consult a licensed advocate of the High Court of Kenya or an organisation in our Legal Aid Directory for advice specific to your situation.",
-  sw: "Kwa kuwa hili ni suala la kisheria lenye hatari kubwa, tafadhali wasiliana pia na Advocate wa Mahakama Kuu ya Kenya aliyeidhinishwa au shirika katika Orodha yetu ya Msaada wa Kisheria kwa ushauri unaohusu hali yako.",
+  en: "Because this may involve a serious or urgent legal matter, please also consult a licensed advocate of the High Court of Kenya or an organisation in our Legal Aid Directory for advice specific to your situation. If anyone is in immediate danger, contact emergency services on 999, 112 or 911.",
+  sw: "Kwa kuwa hili linaweza kuwa suala la kisheria lenye uzito au la haraka, tafadhali wasiliana pia na Advocate wa Mahakama Kuu ya Kenya aliyeidhinishwa au shirika katika Orodha yetu ya Msaada wa Kisheria kwa ushauri unaohusu hali yako. Kama mtu yeyote yuko katika hatari ya haraka, wasiliana na huduma za dharura kwa 999, 112 au 911.",
 };
+
+export function getAdvocateReferral(lang: Language): string {
+  return ADVOCATE_REFERRAL[lang];
+}
 
 interface TopicRule {
   id: string;
@@ -629,13 +633,13 @@ const TOPICS: TopicRule[] = [
 
 const SCOPE_ANSWER: Bilingual = {
   en:
-    "That question falls outside the areas HAKI AI covers. HAKI AI provides general information on Kenyan law in these areas: tenant rights, employment, consumer protection, debt recovery, business agreements and complaint letters, family and marriage, children, inheritance and succession, land, criminal procedure and rights, traffic, work injury and occupational safety, data protection and cybercrime, administrative justice, disability rights, health insurance, small claims, legal aid, and labour relations. " +
-    "It does not cover immigration, representation in court, or any other legal matter. " +
+    "That question falls outside the areas HAKI AI covers. HAKI AI provides general information on Kenyan law across major areas including constitutional, criminal, civil, family, children, employment, land, business, tax, banking, insurance, intellectual property, data protection, environment, immigration, education, health, elections, public finance and procurement, and alternative dispute resolution. " +
+    "It provides general legal information only, does not provide legal advice, and does not represent you in court. " +
     "For this issue, please consult a licensed advocate of the High Court of Kenya or an organisation in our Legal Aid Directory. " +
     DISCLAIMER.en,
   sw:
-    "Swali hili linatoka nje ya maeneo yanayofunikwa na HAKI AI. HAKI AI hutoa taarifa za jumla kuhusu sheria za Kenya katika maeneo haya: haki za wapangaji, ajira, ulinzi wa mtumiaji, ukusanyaji wa madai, mikataba ya biashara na barua za malalamiko, familia na ndoa, watoto, mirathi, ardhi, mchakato na haki za jinai, usafiri wa barabara, jeraha la kazini na usalama mahali pa kazi, ulinzi wa data na uhalifu wa mtandao, haki za kiutawala, haki za watu wenye ulemavu, bima ya afya, madai madogo, msaada wa kisheria, na mahusiano ya kazi. " +
-    "Haifuniki uhamiaji, uwakilishi mahakamani, au suala lingine lolote la kisheria. " +
+    "Swali hili linatoka nje ya maeneo yanayofunikwa na HAKI AI. HAKI AI hutoa taarifa za jumla kuhusu sheria za Kenya katika maeneo makuu ikiwemo katiba, jinai, madai, familia, watoto, ajira, ardhi, biashara, kodi, benki, bima, haki miliki, ulinzi wa data, mazingira, uhamiaji, elimu, afya, uchaguzi, fedha na ununuzi wa umma, na utatuzi wa migogoro kwa njia mbadala. " +
+    "Hutoa taarifa za jumla za kisheria tu, haitoi ushauri wa kisheria, na haikuwakilishi mahakamani. " +
     "Kwa suala hili, tafadhali wasiliana na Advocate wa Mahakama Kuu ya Kenya aliyeidhinishwa au shirika katika Orodha yetu ya Msaada wa Kisheria. " +
     DISCLAIMER.sw,
 };
@@ -660,13 +664,13 @@ const GREETING_PATTERNS: RegExp[] = [
 const GREETING_ANSWER: Bilingual = {
   en:
     "Hello! I'm HAKI AI, your legal information assistant for Kenya. " +
-    "I can share general information on tenant rights, employment, consumer protection, debt recovery, business agreements, complaint letters, family, children, inheritance, land, criminal rights, traffic, work injury, data protection, cybercrime, administrative justice, disability rights, health insurance, small claims, legal aid, and labour relations. " +
-    'Ask me a question in plain language — for example: "What are my rights as a tenant?" ' +
+    "I can share general information on many areas of Kenyan law, including constitutional and criminal rights, family, children, employment, land, business, tax, consumer protection, data protection and more. " +
+    'Ask me a question in plain English or Swahili — for example: "What are my rights as a tenant?" ' +
     DISCLAIMER.en,
   sw:
     "Habari! Mimi ni HAKI AI, msaidizi wako wa taarifa za kisheria kwa Kenya. " +
-    "Ninaweza kutoa taarifa za jumla kuhusu haki za wapangaji, ajira, ulinzi wa mtumiaji, ukusanyaji wa madai, mikataba ya biashara, barua za malalamiko, familia, watoto, mirathi, ardhi, haki za jinai, usafiri wa barabara, jeraha la kazini, ulinzi wa data, uhalifu wa mtandao, haki za kiutawala, haki za watu wenye ulemavu, bima ya afya, madai madogo, msaada wa kisheria, na mahusiano ya kazi. " +
-    'Uliza swali lako kwa lugha rahisi — mfano: "Ni haki gani nina kama mpangaji?" ' +
+    "Ninaweza kutoa taarifa za jumla kuhusu maeneo mengi ya sheria za Kenya, ikiwemo katiba na haki za jinai, familia, watoto, ajira, ardhi, biashara, kodi, ulinzi wa mtumiaji, ulinzi wa data na zaidi. " +
+    'Uliza swali lako kwa Kiingereza au Kiswahili rahisi — mfano: "Ni haki gani nina kama mpangaji?" ' +
     DISCLAIMER.sw,
 };
 

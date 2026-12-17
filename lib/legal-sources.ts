@@ -25,6 +25,16 @@ export type VerificationStatus =
   | "superseded"
   | "withdrawn"
 
+export type LegalStatus = "in-force" | "amended" | "repealed" | "historical"
+
+export type LegalSourceType =
+  | "act"
+  | "constitution"
+  | "regulation"
+  | "guide"
+  | "judgment"
+  | "bill"
+
 export interface LegalSource {
   id: string
   title: string
@@ -39,6 +49,9 @@ export interface LegalSource {
   version: number // repository version — never silently replaced, see versions table
   lastCheckedAt: string // ISO date the source link/content was last checked
   retrievedAt: string // ISO date this record was entered
+  status?: LegalStatus
+  topicIds?: string[]
+  sourceType?: LegalSourceType
 }
 
 export interface LegalProvision {

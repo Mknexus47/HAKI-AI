@@ -21,7 +21,7 @@ const en = {
   "disclaimer.sw":
     "⚠️ Muhimu: HAKI AI hutoa taarifa za kisheria kwa ujumla tu. Haitoi ushauri wa kisheria wala kuunda uhusiano wa wakili na mteja. Kwa masuala mazito, tafadhali wasiliana na Advocate wa Mahakama Kuu ya Kenya aliyeidhinishwa.",
   "scope.limitation":
-    "⚠️ SCOPE LIMITATION: HAKI AI provides general information on Kenyan law in these areas: tenant rights, employment, consumer protection, debt recovery, business agreements and complaint letters, family and marriage, children, inheritance and succession, land, criminal procedure and rights, traffic, work injury and occupational safety, data protection and cybercrime, administrative justice, disability rights, health insurance, small claims, legal aid, and labour relations. It does not cover immigration, representation in court, or any other legal matter. This is not legal advice. For issues outside these areas, please consult a qualified advocate or use our Legal Aid Directory.",
+    "⚠️ SCOPE LIMITATION: HAKI AI provides general information on Kenyan law across major areas, including constitutional, criminal, civil, family, children, employment, land, business, tax, banking, insurance, intellectual property, data protection, environment, immigration, education, health, elections, public finance and procurement, and alternative dispute resolution. It provides general legal information only, does not provide legal advice, and does not represent you in court. For matters requiring advice or representation, consult a qualified advocate or use our Legal Aid Directory.",
   "hero.title": "Access to Justice, Simplified.",
   "hero.subtitle":
     "Your cloud-powered legal information assistant for Kenya. Get plain-language explanations and generate basic legal documents in minutes.",
@@ -29,10 +29,10 @@ const en = {
   "hero.generate": "Generate a Document",
   "ask.title": "AI Legal Assistant",
   "ask.intro":
-    "Ask simple legal questions and get plain-language answers based on curated Kenyan legal information.",
+    "Ask legal questions in plain English or Swahili and get plain-language answers grounded in curated Kenyan legal sources.",
   "ask.placeholder": "Ask a legal question...",
   "ask.greeting":
-    "Hello — ask me a legal information question in plain English, for example: \"What are my rights as a tenant?\"",
+    "Hello — ask me a legal information question in plain English or Swahili, for example: \"What are my rights as a tenant?\"",
   "ask.offline":
     "Chat unavailable offline. View saved documents/topics instead.",
   "ask.error":
@@ -102,7 +102,7 @@ const sw: Record<TranslationKey, string> = {
   "disclaimer.sw":
     "⚠️ Important: HAKI AI provides general legal information only. It does not provide legal advice or create a lawyer-client relationship. For serious matters, please consult a licensed Advocate of the High Court of Kenya.",
   "scope.limitation":
-    "⚠️ UKOMO WA WIGO: HAKI AI hutoa taarifa za jumla kuhusu sheria za Kenya katika maeneo haya: haki za wapangaji, ajira, ulinzi wa mtumiaji, ukusanyaji wa madai, mikataba ya biashara na barua za malalamiko, familia na ndoa, watoto, mirathi, ardhi, mchakato na haki za jinai, usafiri wa barabara, jeraha la kazini na usalama mahali pa kazi, ulinzi wa data na uhalifu wa mtandao, haki za kiutawala, haki za watu wenye ulemavu, bima ya afya, madai madogo, msaada wa kisheria, na mahusiano ya kazi. Haifuniki uhamiaji, uwakilishi mahakamani, au suala lingine lolote la kisheria. Hii si ushauri wa kisheria. Kwa masuala yasiyofunikwa, tafadhali wasiliana na advocate aliyehitimu au tumia Orodha yetu ya Msaada wa Kisheria.",
+    "⚠️ UKOMO WA WIGO: HAKI AI hutoa taarifa za jumla kuhusu sheria za Kenya katika maeneo makuu ikiwemo katiba, jinai, madai, familia, watoto, ajira, ardhi, biashara, kodi, benki, bima, haki miliki, ulinzi wa data, mazingira, uhamiaji, elimu, afya, uchaguzi, fedha na ununuzi wa umma, na utatuzi wa migogoro kwa njia mbadala. Hutoa taarifa za jumla za kisheria tu, haitoi ushauri wa kisheria, na haikuwakilishi mahakamani. Kwa masuala yanayohitaji ushauri au uwakilishi, wasiliana na advocate aliyehitimu au tumia Orodha yetu ya Msaada wa Kisheria.",
   "hero.title": "Upatikanaji wa Haki, Kwa Urahisi.",
   "hero.subtitle":
     "Msaada wako wa taarifa za kisheria uliojengwa wingu kwa Kenya. Paelezo kwa lugha rahisi na utengeneze hati za kisheria za msingi ndani ya dakika chache.",
@@ -110,10 +110,10 @@ const sw: Record<TranslationKey, string> = {
   "hero.generate": "Tengeneza Hati",
   "ask.title": "Msaada wa Kisheria wa AI",
   "ask.intro":
-    "Uliza masuala rahisi ya kisheria upate majibu kwa lugha rahisi kutokana na taarifa za kisheria za Kenya.",
+    "Uliza maswali ya kisheria kwa Kiingereza au Kiswahili rahisi na upate majibu kwa lugha rahisi yanayotokana na vyanzo vya kisheria vya Kenya vilivyokusanywa.",
   "ask.placeholder": "Uliza swali la kisheria...",
   "ask.greeting":
-    "Karibu — uliza swali la taarifa za kisheria kwa lugha rahisi, mfano: \"Ni haki gani nina kama mpangaji?\"",
+    "Karibu — uliza swali la taarifa za kisheria kwa Kiingereza au Kiswahili rahisi, mfano: \"Ni haki gani nina kama mpangaji?\"",
   "ask.offline":
     "Mazungumzo hayapatikani bila mtandao. Angalia hati/mada ulizohifadhi badala yake.",
   "ask.error":
