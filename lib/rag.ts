@@ -256,7 +256,7 @@ export async function generateGroundedAnswer(
     try {
       const timeout =
         typeof AbortSignal.timeout === "function"
-          ? AbortSignal.timeout(45_000)
+          ? AbortSignal.timeout(8_000)
           : undefined
       const response = await fetch(endpoint, {
         method: "POST",
